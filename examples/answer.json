@@ -1,0 +1,69 @@
+{
+  "approach": "hybrid",
+  "question": "How many books can a student borrow at a time?",
+  "answer": "six",
+  "generator": "google/flan-t5-small",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "sources": [
+    {
+      "id": "library.md:0",
+      "source": "library.md",
+      "title": "Library borrowing",
+      "text": "Students at Northbridge College can borrow up to six books at a time. The standard loan period is fourteen days. A book can be renewed once for another fourteen days unless another student has reserved it. Reference books stay inside the library. Students must present their college card at the service desk. Lost books should be reported to the librarian before a replacement fee is assessed. The library opens from 8 am to 8 pm on weekdays and from 10 am to 4 pm on Saturdays. It is closed on Sundays.",
+      "start_word": 0,
+      "cosine": 0.5815579891204834,
+      "rrf": 0.03278688524590164
+    },
+    {
+      "id": "equipment.md:0",
+      "source": "equipment.md",
+      "title": "Equipment loans",
+      "text": "Students can borrow a laptop for up to seven days from the equipment desk. A college card and a signed loan agreement are required. Only one laptop can be borrowed at a time. Laptops must be returned with their charger. The equipment desk opens from 10 am to 4 pm on weekdays. Reservations can be made through the student portal. A damaged or missing device must be reported immediately to the equipment desk. Personal files should be removed before returning a borrowed laptop.",
+      "start_word": 0,
+      "cosine": 0.5166733860969543,
+      "rrf": 0.03225806451612903
+    },
+    {
+      "id": "room.md:0",
+      "source": "room.md",
+      "title": "Study room booking",
+      "text": "Study rooms can be booked through the library portal. A booking lasts up to two hours. A student can hold one active booking per day. Groups must arrive within fifteen minutes of the start time or the room is released. Rooms are intended for groups of two to six students. Food is not allowed in study rooms. Cancel a booking in the portal if the group cannot attend. Quiet individual study areas are available without a reservation.",
+      "start_word": 0,
+      "cosine": 0.4124501645565033,
+      "rrf": 0.03125
+    }
+  ],
+  "retrieval_trace": {
+    "dense_ranking": [
+      "library.md:0",
+      "equipment.md:0",
+      "printing.md:0",
+      "room.md:0",
+      "backup.md:0",
+      "accessibility.md:0",
+      "coursework.md:0",
+      "wifi.md:0",
+      "lab.md:0",
+      "password.md:0"
+    ],
+    "bm25_ranking": [
+      "library.md:0",
+      "equipment.md:0",
+      "wifi.md:0",
+      "room.md:0",
+      "password.md:0",
+      "helpdesk.md:0",
+      "printing.md:0",
+      "coursework.md:0",
+      "backup.md:0",
+      "analytics.md:0"
+    ],
+    "fusion": "reciprocal rank fusion, k=60"
+  },
+  "prompt": "Answer the question using only the context. If the answer is missing, say I do not know.\n\nContext: Students at Northbridge College can borrow up to six books at a time. The standard loan period is fourteen days. A book can be renewed once for another fourteen days unless another student has reserved it. Reference books stay inside the library. Students must present their college card at the service desk. Lost books should be reported to the librarian before a replacement fee is assessed. The library opens from 8 am to 8 pm on weekdays and from 10 am to 4 pm on Saturdays. It is closed on Sundays. Students can borrow a laptop for up to seven days from the equipment desk. A college card and a signed loan agreement are required. Only one laptop can be borrowed at a time. Laptops must be returned with their charger. The equipment desk opens from 10 am to 4 pm on weekdays. Reservations can be made through the student portal. A damaged or missing device must be reported immediately to the equipment desk. Personal files should be removed before returning a borrowed laptop. Study rooms can be booked through the library portal. A booking lasts up to two hours. A student can hold one active booking per day. Groups must arrive within fifteen minutes of the start time or the room is released. Rooms are intended for groups of two to six students. Food is not allowed in study rooms. Cancel a booking in the portal if the group cannot attend. Quiet individual study areas are available without a reservation.\n\nQuestion: How many books can a student borrow at a time?\nAnswer:",
+  "seconds": 2.546,
+  "expected_source": "library.md",
+  "expected_answer": "six",
+  "source_hit_at_3": true,
+  "answer_contains_expected": true
+}

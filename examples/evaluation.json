@@ -1,0 +1,413 @@
+{
+  "results": [
+    {
+      "approach": "hybrid",
+      "question": "How many books can a student borrow at a time?",
+      "answer": "six",
+      "generator": "google/flan-t5-small",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "sources": [
+        {
+          "id": "library.md:0",
+          "source": "library.md",
+          "title": "Library borrowing",
+          "text": "Students at Northbridge College can borrow up to six books at a time. The standard loan period is fourteen days. A book can be renewed once for another fourteen days unless another student has reserved it. Reference books stay inside the library. Students must present their college card at the service desk. Lost books should be reported to the librarian before a replacement fee is assessed. The library opens from 8 am to 8 pm on weekdays and from 10 am to 4 pm on Saturdays. It is closed on Sundays.",
+          "start_word": 0,
+          "cosine": 0.5815579891204834,
+          "rrf": 0.03278688524590164
+        },
+        {
+          "id": "equipment.md:0",
+          "source": "equipment.md",
+          "title": "Equipment loans",
+          "text": "Students can borrow a laptop for up to seven days from the equipment desk. A college card and a signed loan agreement are required. Only one laptop can be borrowed at a time. Laptops must be returned with their charger. The equipment desk opens from 10 am to 4 pm on weekdays. Reservations can be made through the student portal. A damaged or missing device must be reported immediately to the equipment desk. Personal files should be removed before returning a borrowed laptop.",
+          "start_word": 0,
+          "cosine": 0.5166733860969543,
+          "rrf": 0.03225806451612903
+        },
+        {
+          "id": "room.md:0",
+          "source": "room.md",
+          "title": "Study room booking",
+          "text": "Study rooms can be booked through the library portal. A booking lasts up to two hours. A student can hold one active booking per day. Groups must arrive within fifteen minutes of the start time or the room is released. Rooms are intended for groups of two to six students. Food is not allowed in study rooms. Cancel a booking in the portal if the group cannot attend. Quiet individual study areas are available without a reservation.",
+          "start_word": 0,
+          "cosine": 0.4124501645565033,
+          "rrf": 0.03125
+        }
+      ],
+      "retrieval_trace": {
+        "dense_ranking": [
+          "library.md:0",
+          "equipment.md:0",
+          "printing.md:0",
+          "room.md:0",
+          "backup.md:0",
+          "accessibility.md:0",
+          "coursework.md:0",
+          "wifi.md:0",
+          "lab.md:0",
+          "password.md:0"
+        ],
+        "bm25_ranking": [
+          "library.md:0",
+          "equipment.md:0",
+          "wifi.md:0",
+          "room.md:0",
+          "password.md:0",
+          "helpdesk.md:0",
+          "printing.md:0",
+          "coursework.md:0",
+          "backup.md:0",
+          "analytics.md:0"
+        ],
+        "fusion": "reciprocal rank fusion, k=60"
+      },
+      "prompt": "Answer the question using only the context. If the answer is missing, say I do not know.\n\nContext: Students at Northbridge College can borrow up to six books at a time. The standard loan period is fourteen days. A book can be renewed once for another fourteen days unless another student has reserved it. Reference books stay inside the library. Students must present their college card at the service desk. Lost books should be reported to the librarian before a replacement fee is assessed. The library opens from 8 am to 8 pm on weekdays and from 10 am to 4 pm on Saturdays. It is closed on Sundays. Students can borrow a laptop for up to seven days from the equipment desk. A college card and a signed loan agreement are required. Only one laptop can be borrowed at a time. Laptops must be returned with their charger. The equipment desk opens from 10 am to 4 pm on weekdays. Reservations can be made through the student portal. A damaged or missing device must be reported immediately to the equipment desk. Personal files should be removed before returning a borrowed laptop. Study rooms can be booked through the library portal. A booking lasts up to two hours. A student can hold one active booking per day. Groups must arrive within fifteen minutes of the start time or the room is released. Rooms are intended for groups of two to six students. Food is not allowed in study rooms. Cancel a booking in the portal if the group cannot attend. Quiet individual study areas are available without a reservation.\n\nQuestion: How many books can a student borrow at a time?\nAnswer:",
+      "seconds": 2.546,
+      "expected_source": "library.md",
+      "expected_answer": "six",
+      "source_hit_at_3": true,
+      "answer_contains_expected": true
+    },
+    {
+      "approach": "hybrid",
+      "question": "How long is a password recovery link valid?",
+      "answer": "30 minutes",
+      "generator": "google/flan-t5-small",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "sources": [
+        {
+          "id": "password.md:0",
+          "source": "password.md",
+          "title": "Password recovery",
+          "text": "Students can reset a forgotten college password at the student portal by choosing Forgot password. A recovery link is sent to the personal email address registered during admission. The link expires after thirty minutes. If the personal email address is unavailable, students must visit the IT service desk with their college card for identity verification. Staff do not ask for an existing password. A new password must contain at least twelve characters. Multi-factor authentication is required for remote access.",
+          "start_word": 0,
+          "cosine": 0.6356238722801208,
+          "rrf": 0.03278688524590164
+        },
+        {
+          "id": "library.md:0",
+          "source": "library.md",
+          "title": "Library borrowing",
+          "text": "Students at Northbridge College can borrow up to six books at a time. The standard loan period is fourteen days. A book can be renewed once for another fourteen days unless another student has reserved it. Reference books stay inside the library. Students must present their college card at the service desk. Lost books should be reported to the librarian before a replacement fee is assessed. The library opens from 8 am to 8 pm on weekdays and from 10 am to 4 pm on Saturdays. It is closed on Sundays.",
+          "start_word": 0,
+          "cosine": 0.2588651776313782,
+          "rrf": 0.03200204813108039
+        },
+        {
+          "id": "wifi.md:0",
+          "source": "wifi.md",
+          "title": "Campus Wi-Fi",
+          "text": "The student wireless network is called Northbridge-Student. Sign in with your college username and password. Visitors use Northbridge-Guest and obtain a one-day code from reception. A student can connect up to three devices at the same time. If authentication fails, forget the wireless network and reconnect. If that fails, reset the college password through the student portal. The IT service desk handles connection problems during weekday working hours. Never share a college password with another person.",
+          "start_word": 0,
+          "cosine": 0.2533924877643585,
+          "rrf": 0.03200204813108039
+        }
+      ],
+      "retrieval_trace": {
+        "dense_ranking": [
+          "password.md:0",
+          "library.md:0",
+          "wifi.md:0",
+          "helpdesk.md:0",
+          "equipment.md:0",
+          "backup.md:0",
+          "coursework.md:0",
+          "accessibility.md:0",
+          "room.md:0",
+          "lab.md:0"
+        ],
+        "bm25_ranking": [
+          "password.md:0",
+          "wifi.md:0",
+          "library.md:0",
+          "room.md:0",
+          "analytics.md:0",
+          "coursework.md:0",
+          "helpdesk.md:0",
+          "printing.md:0",
+          "equipment.md:0"
+        ],
+        "fusion": "reciprocal rank fusion, k=60"
+      },
+      "prompt": "Answer the question using only the context. If the answer is missing, say I do not know.\n\nContext: Students can reset a forgotten college password at the student portal by choosing Forgot password. A recovery link is sent to the personal email address registered during admission. The link expires after thirty minutes. If the personal email address is unavailable, students must visit the IT service desk with their college card for identity verification. Staff do not ask for an existing password. A new password must contain at least twelve characters. Multi-factor authentication is required for remote access. Students at Northbridge College can borrow up to six books at a time. The standard loan period is fourteen days. A book can be renewed once for another fourteen days unless another student has reserved it. Reference books stay inside the library. Students must present their college card at the service desk. Lost books should be reported to the librarian before a replacement fee is assessed. The library opens from 8 am to 8 pm on weekdays and from 10 am to 4 pm on Saturdays. It is closed on Sundays. The student wireless network is called Northbridge-Student. Sign in with your college username and password. Visitors use Northbridge-Guest and obtain a one-day code from reception. A student can connect up to three devices at the same time. If authentication fails, forget the wireless network and reconnect. If that fails, reset the college password through the student portal. The IT service desk handles connection problems during weekday working hours. Never share a college password with another person.\n\nQuestion: How long is a password recovery link valid?\nAnswer:",
+      "seconds": 0.136,
+      "expected_source": "password.md",
+      "expected_answer": "thirty minutes",
+      "source_hit_at_3": true,
+      "answer_contains_expected": false
+    },
+    {
+      "approach": "hybrid",
+      "question": "How much does colour printing cost per page?",
+      "answer": "twenty",
+      "generator": "google/flan-t5-small",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "sources": [
+        {
+          "id": "printing.md:0",
+          "source": "printing.md",
+          "title": "Printing service",
+          "text": "Black-and-white printing costs five credits per page. Colour printing costs twenty credits per page. Each student receives one hundred printing credits at the beginning of a semester. Unused credits do not carry over to the next semester. Students can buy additional credits from the finance office. Duplex printing is available in the library computer room. Report paper jams to the library assistant instead of opening the printer. Printing credits cannot be exchanged for cash.",
+          "start_word": 0,
+          "cosine": 0.6927121877670288,
+          "rrf": 0.03278688524590164
+        },
+        {
+          "id": "coursework.md:0",
+          "source": "coursework.md",
+          "title": "Coursework submission",
+          "text": "Coursework is submitted through the learning portal before the deadline shown on the module page. Students should keep the submission receipt. Files must be uploaded as PDF unless the module specifies another format. A resubmission before the deadline replaces the previous version. An extension request must be submitted to the course instructor at least two working days before the deadline. Technical problems should be reported immediately with a screenshot and ticket number. The instructor decides whether an extension is granted.",
+          "start_word": 0,
+          "cosine": 0.09967660903930664,
+          "rrf": 0.03149801587301587
+        },
+        {
+          "id": "backup.md:0",
+          "source": "backup.md",
+          "title": "Cloud storage and backup",
+          "text": "Each student receives twenty gigabytes of college cloud storage. Files in the cloud drive are backed up every night. Deleted files can be recovered for thirty days through the recycle bin. Students should store coursework in the cloud drive rather than on laboratory desktops. Storage can be accessed from the student portal using multi-factor authentication. Large video projects should be discussed with the course instructor before requesting extra storage. The college does not back up personal USB drives.",
+          "start_word": 0,
+          "cosine": 0.07924338430166245,
+          "rrf": 0.031054405392392875
+        }
+      ],
+      "retrieval_trace": {
+        "dense_ranking": [
+          "printing.md:0",
+          "library.md:0",
+          "coursework.md:0",
+          "accessibility.md:0",
+          "equipment.md:0",
+          "analytics.md:0",
+          "backup.md:0",
+          "room.md:0",
+          "helpdesk.md:0",
+          "password.md:0"
+        ],
+        "bm25_ranking": [
+          "printing.md:0",
+          "backup.md:0",
+          "room.md:0",
+          "coursework.md:0"
+        ],
+        "fusion": "reciprocal rank fusion, k=60"
+      },
+      "prompt": "Answer the question using only the context. If the answer is missing, say I do not know.\n\nContext: Black-and-white printing costs five credits per page. Colour printing costs twenty credits per page. Each student receives one hundred printing credits at the beginning of a semester. Unused credits do not carry over to the next semester. Students can buy additional credits from the finance office. Duplex printing is available in the library computer room. Report paper jams to the library assistant instead of opening the printer. Printing credits cannot be exchanged for cash. Coursework is submitted through the learning portal before the deadline shown on the module page. Students should keep the submission receipt. Files must be uploaded as PDF unless the module specifies another format. A resubmission before the deadline replaces the previous version. An extension request must be submitted to the course instructor at least two working days before the deadline. Technical problems should be reported immediately with a screenshot and ticket number. The instructor decides whether an extension is granted. Each student receives twenty gigabytes of college cloud storage. Files in the cloud drive are backed up every night. Deleted files can be recovered for thirty days through the recycle bin. Students should store coursework in the cloud drive rather than on laboratory desktops. Storage can be accessed from the student portal using multi-factor authentication. Large video projects should be discussed with the course instructor before requesting extra storage. The college does not back up personal USB drives.\n\nQuestion: How much does colour printing cost per page?\nAnswer:",
+      "seconds": 0.12,
+      "expected_source": "printing.md",
+      "expected_answer": "twenty credits",
+      "source_hit_at_3": true,
+      "answer_contains_expected": false
+    },
+    {
+      "approach": "hybrid",
+      "question": "What is the target first response time for an ordinary IT ticket?",
+      "answer": "two working days",
+      "generator": "google/flan-t5-small",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "sources": [
+        {
+          "id": "helpdesk.md:0",
+          "source": "helpdesk.md",
+          "title": "IT service desk",
+          "text": "The IT service desk operates from 9 am to 5 pm, Monday to Friday. Students can submit a support ticket through the student portal. Include a clear description of the problem, the device type, and any error message. Urgent classroom outages are prioritised over individual setup questions. The target first response time for ordinary tickets is two working days. Tickets about personal hardware repairs are outside the college support scope. Never include passwords in support tickets.",
+          "start_word": 0,
+          "cosine": 0.46929696202278137,
+          "rrf": 0.03278688524590164
+        },
+        {
+          "id": "coursework.md:0",
+          "source": "coursework.md",
+          "title": "Coursework submission",
+          "text": "Coursework is submitted through the learning portal before the deadline shown on the module page. Students should keep the submission receipt. Files must be uploaded as PDF unless the module specifies another format. A resubmission before the deadline replaces the previous version. An extension request must be submitted to the course instructor at least two working days before the deadline. Technical problems should be reported immediately with a screenshot and ticket number. The instructor decides whether an extension is granted.",
+          "start_word": 0,
+          "cosine": 0.20789098739624023,
+          "rrf": 0.03225806451612903
+        },
+        {
+          "id": "password.md:0",
+          "source": "password.md",
+          "title": "Password recovery",
+          "text": "Students can reset a forgotten college password at the student portal by choosing Forgot password. A recovery link is sent to the personal email address registered during admission. The link expires after thirty minutes. If the personal email address is unavailable, students must visit the IT service desk with their college card for identity verification. Staff do not ask for an existing password. A new password must contain at least twelve characters. Multi-factor authentication is required for remote access.",
+          "start_word": 0,
+          "cosine": 0.20165401697158813,
+          "rrf": 0.031746031746031744
+        }
+      ],
+      "retrieval_trace": {
+        "dense_ranking": [
+          "helpdesk.md:0",
+          "coursework.md:0",
+          "password.md:0",
+          "equipment.md:0",
+          "room.md:0",
+          "library.md:0",
+          "accessibility.md:0",
+          "wifi.md:0",
+          "lab.md:0",
+          "backup.md:0"
+        ],
+        "bm25_ranking": [
+          "helpdesk.md:0",
+          "coursework.md:0",
+          "password.md:0",
+          "library.md:0",
+          "lab.md:0",
+          "wifi.md:0",
+          "analytics.md:0",
+          "room.md:0",
+          "equipment.md:0",
+          "printing.md:0"
+        ],
+        "fusion": "reciprocal rank fusion, k=60"
+      },
+      "prompt": "Answer the question using only the context. If the answer is missing, say I do not know.\n\nContext: The IT service desk operates from 9 am to 5 pm, Monday to Friday. Students can submit a support ticket through the student portal. Include a clear description of the problem, the device type, and any error message. Urgent classroom outages are prioritised over individual setup questions. The target first response time for ordinary tickets is two working days. Tickets about personal hardware repairs are outside the college support scope. Never include passwords in support tickets. Coursework is submitted through the learning portal before the deadline shown on the module page. Students should keep the submission receipt. Files must be uploaded as PDF unless the module specifies another format. A resubmission before the deadline replaces the previous version. An extension request must be submitted to the course instructor at least two working days before the deadline. Technical problems should be reported immediately with a screenshot and ticket number. The instructor decides whether an extension is granted. Students can reset a forgotten college password at the student portal by choosing Forgot password. A recovery link is sent to the personal email address registered during admission. The link expires after thirty minutes. If the personal email address is unavailable, students must visit the IT service desk with their college card for identity verification. Staff do not ask for an existing password. A new password must contain at least twelve characters. Multi-factor authentication is required for remote access.\n\nQuestion: What is the target first response time for an ordinary IT ticket?\nAnswer:",
+      "seconds": 0.144,
+      "expected_source": "helpdesk.md",
+      "expected_answer": "two working days",
+      "source_hit_at_3": true,
+      "answer_contains_expected": true
+    },
+    {
+      "approach": "hybrid",
+      "question": "Where is Power BI Desktop available?",
+      "answer": "laboratories in Laboratory B",
+      "generator": "google/flan-t5-small",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "sources": [
+        {
+          "id": "analytics.md:0",
+          "source": "analytics.md",
+          "title": "Analytics software",
+          "text": "Power BI Desktop is available on computers in Laboratory B. Students can use the college data folder for teaching datasets. Public datasets must be credited in submitted reports. A dashboard submission should include the editable project file and an explanation of the data cleaning steps. Students should remove direct personal identifiers before sharing a dataset. The course instructor approves access to restricted datasets. Power BI service publishing requires a separate authorised account and is not needed for laboratory exercises.",
+          "start_word": 0,
+          "cosine": 0.6785246133804321,
+          "rrf": 0.03278688524590164
+        },
+        {
+          "id": "accessibility.md:0",
+          "source": "accessibility.md",
+          "title": "Accessibility support",
+          "text": "Students can request assistive software through the accessibility office. Screen readers and magnification tools are available on designated library computers. Requests for exam adjustments should be made four weeks before the examination period. The accessibility office handles supporting documentation confidentially. Course instructors coordinate accessible teaching materials with the office. Temporary injuries can also qualify for support after review. Accessible entrances are marked on the campus map in the student portal.",
+          "start_word": 0,
+          "cosine": 0.14556202292442322,
+          "rrf": 0.030776515151515152
+        },
+        {
+          "id": "room.md:0",
+          "source": "room.md",
+          "title": "Study room booking",
+          "text": "Study rooms can be booked through the library portal. A booking lasts up to two hours. A student can hold one active booking per day. Groups must arrive within fifteen minutes of the start time or the room is released. Rooms are intended for groups of two to six students. Food is not allowed in study rooms. Cancel a booking in the portal if the group cannot attend. Quiet individual study areas are available without a reservation.",
+          "start_word": 0,
+          "cosine": 0.0660996213555336,
+          "rrf": 0.030621785881252923
+        }
+      ],
+      "retrieval_trace": {
+        "dense_ranking": [
+          "analytics.md:0",
+          "lab.md:0",
+          "equipment.md:0",
+          "helpdesk.md:0",
+          "wifi.md:0",
+          "accessibility.md:0",
+          "backup.md:0",
+          "password.md:0",
+          "room.md:0",
+          "printing.md:0"
+        ],
+        "bm25_ranking": [
+          "analytics.md:0",
+          "room.md:0",
+          "printing.md:0",
+          "accessibility.md:0",
+          "password.md:0",
+          "library.md:0",
+          "coursework.md:0",
+          "helpdesk.md:0",
+          "wifi.md:0"
+        ],
+        "fusion": "reciprocal rank fusion, k=60"
+      },
+      "prompt": "Answer the question using only the context. If the answer is missing, say I do not know.\n\nContext: Power BI Desktop is available on computers in Laboratory B. Students can use the college data folder for teaching datasets. Public datasets must be credited in submitted reports. A dashboard submission should include the editable project file and an explanation of the data cleaning steps. Students should remove direct personal identifiers before sharing a dataset. The course instructor approves access to restricted datasets. Power BI service publishing requires a separate authorised account and is not needed for laboratory exercises. Students can request assistive software through the accessibility office. Screen readers and magnification tools are available on designated library computers. Requests for exam adjustments should be made four weeks before the examination period. The accessibility office handles supporting documentation confidentially. Course instructors coordinate accessible teaching materials with the office. Temporary injuries can also qualify for support after review. Accessible entrances are marked on the campus map in the student portal. Study rooms can be booked through the library portal. A booking lasts up to two hours. A student can hold one active booking per day. Groups must arrive within fifteen minutes of the start time or the room is released. Rooms are intended for groups of two to six students. Food is not allowed in study rooms. Cancel a booking in the portal if the group cannot attend. Quiet individual study areas are available without a reservation.\n\nQuestion: Where is Power BI Desktop available?\nAnswer:",
+      "seconds": 0.154,
+      "expected_source": "analytics.md",
+      "expected_answer": "Laboratory B",
+      "source_hit_at_3": true,
+      "answer_contains_expected": true
+    },
+    {
+      "approach": "hybrid",
+      "question": "For how long can a student borrow a laptop?",
+      "answer": "up to seven days",
+      "generator": "google/flan-t5-small",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "sources": [
+        {
+          "id": "equipment.md:0",
+          "source": "equipment.md",
+          "title": "Equipment loans",
+          "text": "Students can borrow a laptop for up to seven days from the equipment desk. A college card and a signed loan agreement are required. Only one laptop can be borrowed at a time. Laptops must be returned with their charger. The equipment desk opens from 10 am to 4 pm on weekdays. Reservations can be made through the student portal. A damaged or missing device must be reported immediately to the equipment desk. Personal files should be removed before returning a borrowed laptop.",
+          "start_word": 0,
+          "cosine": 0.8168544769287109,
+          "rrf": 0.03278688524590164
+        },
+        {
+          "id": "library.md:0",
+          "source": "library.md",
+          "title": "Library borrowing",
+          "text": "Students at Northbridge College can borrow up to six books at a time. The standard loan period is fourteen days. A book can be renewed once for another fourteen days unless another student has reserved it. Reference books stay inside the library. Students must present their college card at the service desk. Lost books should be reported to the librarian before a replacement fee is assessed. The library opens from 8 am to 8 pm on weekdays and from 10 am to 4 pm on Saturdays. It is closed on Sundays.",
+          "start_word": 0,
+          "cosine": 0.45496833324432373,
+          "rrf": 0.03200204813108039
+        },
+        {
+          "id": "room.md:0",
+          "source": "room.md",
+          "title": "Study room booking",
+          "text": "Study rooms can be booked through the library portal. A booking lasts up to two hours. A student can hold one active booking per day. Groups must arrive within fifteen minutes of the start time or the room is released. Rooms are intended for groups of two to six students. Food is not allowed in study rooms. Cancel a booking in the portal if the group cannot attend. Quiet individual study areas are available without a reservation.",
+          "start_word": 0,
+          "cosine": 0.3805657625198364,
+          "rrf": 0.031024531024531024
+        }
+      ],
+      "retrieval_trace": {
+        "dense_ranking": [
+          "equipment.md:0",
+          "backup.md:0",
+          "library.md:0",
+          "lab.md:0",
+          "password.md:0",
+          "room.md:0",
+          "helpdesk.md:0",
+          "wifi.md:0",
+          "coursework.md:0",
+          "accessibility.md:0"
+        ],
+        "bm25_ranking": [
+          "equipment.md:0",
+          "library.md:0",
+          "room.md:0",
+          "password.md:0",
+          "wifi.md:0",
+          "helpdesk.md:0",
+          "printing.md:0",
+          "analytics.md:0",
+          "accessibility.md:0",
+          "backup.md:0"
+        ],
+        "fusion": "reciprocal rank fusion, k=60"
+      },
+      "prompt": "Answer the question using only the context. If the answer is missing, say I do not know.\n\nContext: Students can borrow a laptop for up to seven days from the equipment desk. A college card and a signed loan agreement are required. Only one laptop can be borrowed at a time. Laptops must be returned with their charger. The equipment desk opens from 10 am to 4 pm on weekdays. Reservations can be made through the student portal. A damaged or missing device must be reported immediately to the equipment desk. Personal files should be removed before returning a borrowed laptop. Students at Northbridge College can borrow up to six books at a time. The standard loan period is fourteen days. A book can be renewed once for another fourteen days unless another student has reserved it. Reference books stay inside the library. Students must present their college card at the service desk. Lost books should be reported to the librarian before a replacement fee is assessed. The library opens from 8 am to 8 pm on weekdays and from 10 am to 4 pm on Saturdays. It is closed on Sundays. Study rooms can be booked through the library portal. A booking lasts up to two hours. A student can hold one active booking per day. Groups must arrive within fifteen minutes of the start time or the room is released. Rooms are intended for groups of two to six students. Food is not allowed in study rooms. Cancel a booking in the portal if the group cannot attend. Quiet individual study areas are available without a reservation.\n\nQuestion: For how long can a student borrow a laptop?\nAnswer:",
+      "seconds": 0.159,
+      "expected_source": "equipment.md",
+      "expected_answer": "seven days",
+      "source_hit_at_3": true,
+      "answer_contains_expected": true
+    }
+  ],
+  "source_recall_at_3": 1.0,
+  "answer_substring_accuracy": 0.6666666666666666,
+  "note": "Small authored test set; substring accuracy is not a faithfulness metric."
+}
