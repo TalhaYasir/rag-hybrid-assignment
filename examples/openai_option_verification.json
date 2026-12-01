@@ -1,0 +1,11 @@
+{
+  "provider": "openai",
+  "verification": "passed offline SDK integration tests",
+  "test_count": 4,
+  "sdk_version": "2.54.0",
+  "http_transport": "httpx.MockTransport",
+  "live_openai_api_calls": false,
+  "live_api_status": "Not run, per user instruction",
+  "test_command": "python -m unittest test_openai_option.py -v",
+  "test_date": "2026-12-01"
+}
