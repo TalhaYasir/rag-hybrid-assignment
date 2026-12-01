@@ -105,10 +105,11 @@ class RAG:
         if max(c["cosine"] for c in evidence) < 0.20:
             answer, prompt = "The supplied documents do not provide enough information.", ""
         else:
-            context = "\n".join(f'[{i}] {c["title"]}: {c["text"]}' for i,c in enumerate(evidence,1))
-            prompt = ("Answer the question using only the context below. If the context does not "
-                      "contain the answer, say that you do not know. Give a short answer.\n"
-                      f"Question: {query}\nContext:\n{context}\nAnswer:")
+            # Keep source labels in the JSON metadata, out of the model's answer text.
+            context = "\n\n".join(c["text"] for c in evidence)
+            prefix = "Answer the question using only the context. If the answer is missing, say I do not know.\n\nContext: "
+            suffix = f"\n\nQuestion: {query}\nAnswer:"
+            prompt = prefix + context + suffix
             if retrieve_only:
                 answer = None
             else:
@@ -116,7 +117,12 @@ class RAG:
                     from transformers import pipeline
                     self.generator = pipeline("text2text-generation", model=GENERATOR,
                                               tokenizer=GENERATOR, device=-1)
-                # Keep the question at the front if the context exceeds the model limit.
+                tokenizer = self.generator.tokenizer
+                budget = 512 - len(tokenizer.encode(prefix + suffix)) - 4
+                if budget < 1: raise ValueError("Question is too long for the generator")
+                context_tokens = tokenizer.encode(context, add_special_tokens=False)
+                context = tokenizer.decode(context_tokens[:budget], skip_special_tokens=True)
+                prompt = prefix + context + suffix
                 answer = self.generator(prompt, max_new_tokens=100, do_sample=False,
                                         truncation=True)[0]["generated_text"].strip()
         return {"approach": APPROACH, "question": query, "answer": answer,

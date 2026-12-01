@@ -22,7 +22,7 @@ jobs:
         run: python rag.py --evaluate --output examples/evaluation.json
       - name: Check source retrieval
         run: |
-          python -c "import json; d=json.load(open('examples/evaluation.json')); assert d['source_recall_at_3'] == 1.0, d"
+          python -c "import json,re; d=json.load(open('examples/evaluation.json')); assert d['source_recall_at_3'] == 1.0, d; assert all(r['answer'] and not re.fullmatch(r'\[\d+\]',r['answer']) for r in d['results'])"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
