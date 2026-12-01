@@ -1,0 +1,2 @@
+# Printing service
+Black-and-white printing costs five credits per page. Colour printing costs twenty credits per page. Each student receives one hundred printing credits at the beginning of a semester. Unused credits do not carry over to the next semester. Students can buy additional credits from the finance office. Duplex printing is available in the library computer room. Report paper jams to the library assistant instead of opening the printer. Printing credits cannot be exchanged for cash.

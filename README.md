@@ -1,0 +1,54 @@
+# Hybrid retrieval-augmented generation
+
+Hybrid RAG searches two indexes: MiniLM dense embeddings and BM25 word statistics. Reciprocal Rank Fusion (RRF, k=60) combines the top ten results from each path before FLAN-T5 generation. Exact terms and semantic matches can therefore affect the final evidence order.
+
+## Document collection
+
+`data/` contains twelve short, original, fictional Northbridge College helpdesk documents. Policies are invented for this coursework and are not advice about a real college. The collection covers borrowing, printing, passwords, software, storage and support. It is included under the repository MIT license. No personal documents or credentials are needed.
+
+## Architecture
+
+```text
+Markdown -> whitespace cleaning -> 95-word chunks / 20-word overlap
+         -> MiniLM embeddings -> persistent NumPy vector index
+Question -> dense search + BM25 -> RRF
+         -> three distinct-source passages -> grounded prompt
+         -> local FLAN-T5-small -> answer + separate evidence list
+```
+
+The index is saved under `index/` as `embeddings.npy` and `metadata.json`. A fingerprint of the document content and embedding model automatically invalidates stale caches. The same processing is used for questions and documents. Scores, passage identifiers, evidence text and the exact prompt are returned in JSON so every stage can be inspected. All generation runs locally; the initial model download needs internet access. No API key is required.
+
+## Setup (Python 3.10-3.12)
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+```
+
+On macOS/Linux use `source .venv/bin/activate` and install the appropriate PyTorch wheel. Dependencies are NumPy, CPU PyTorch, Transformers, Sentence Transformers, and SentencePiece. Allow roughly 1 GB of disk space plus Python libraries. Models are downloaded from Hugging Face on first use and then cached. Check the model cards for their respective licenses: [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), [FLAN-T5](https://huggingface.co/google/flan-t5-small).
+
+## Run
+
+```powershell
+python rag.py "How long is a password recovery link valid?" --output examples/answer.json
+python rag.py "Where is Power BI Desktop available?" --retrieve-only
+python rag.py --evaluate --output examples/evaluation.json
+python rag.py "How much does colour printing cost per page?" --rebuild
+```
+
+Use `--data path/to/folder` for another Markdown collection. An empty folder or question is rejected. `--retrieve-only` skips text generation and leaves `answer` null when evidence passes the score threshold. The normal command performs real neural text generation; it does not return a hard-coded answer or an extractive fallback.
+
+## Evaluation and limitations
+
+Six held-out questions are stored in `evaluation_questions.json`; they are never inserted into the prompt. `--evaluate` reports source recall at three and a simple expected-answer substring check. Inspect the generated text and retrieved passages as well: substring checks do not measure factual faithfulness. `examples/evaluation.json` contains the actual recorded run, including model names, prompts and elapsed times. These six examples do not establish general accuracy.
+
+FLAN-T5-small is a compact teaching model: it can omit details or produce unsupported statements. The 0.20 cosine refusal threshold is a heuristic and cannot guarantee that an unrelated question will be rejected. Context is token-limited by the generator, so later passages may be truncated. Sources in the JSON are retrieved evidence, not proof that the model used every passage; inline citations are not fabricated. The code assumes trusted local documents and does not implement production prompt-injection defenses, access controls or a scalable vector database. Replacing the generator with a stronger model and evaluating answer support are sensible next steps.
+
+## Approach comparison
+
+Both coursework repositories use the same corpus, chunker, embeddings, generator and questions. The controlled difference is retrieval: dense-only versus dense plus BM25 with rank fusion. Hybrid search adds sparse indexing and can help exact phrase queries, but improvement is not guaranteed. This makes the two retrieval architectures directly comparable.
+
+Author: Talha Yasir

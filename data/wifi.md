@@ -1,0 +1,2 @@
+# Campus Wi-Fi
+The student wireless network is called Northbridge-Student. Sign in with your college username and password. Visitors use Northbridge-Guest and obtain a one-day code from reception. A student can connect up to three devices at the same time. If authentication fails, forget the wireless network and reconnect. If that fails, reset the college password through the student portal. The IT service desk handles connection problems during weekday working hours. Never share a college password with another person.

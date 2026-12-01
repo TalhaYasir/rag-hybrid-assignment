@@ -1,0 +1,2 @@
+# Study room booking
+Study rooms can be booked through the library portal. A booking lasts up to two hours. A student can hold one active booking per day. Groups must arrive within fifteen minutes of the start time or the room is released. Rooms are intended for groups of two to six students. Food is not allowed in study rooms. Cancel a booking in the portal if the group cannot attend. Quiet individual study areas are available without a reservation.

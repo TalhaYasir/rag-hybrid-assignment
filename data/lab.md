@@ -1,0 +1,2 @@
+# Computer laboratories
+Teaching laboratories are open from 9 am to 6 pm on weekdays. Students may use an unbooked laboratory for coursework. Food and drinks are prohibited near computers. Personal software installation requires approval from the IT service desk. Save work to the college cloud drive because local files are removed overnight. Laboratory B contains the machines used for data analytics classes. Faulty equipment should be reported with the laboratory name and workstation number.

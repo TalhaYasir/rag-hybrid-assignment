@@ -1,0 +1,2 @@
+# Analytics software
+Power BI Desktop is available on computers in Laboratory B. Students can use the college data folder for teaching datasets. Public datasets must be credited in submitted reports. A dashboard submission should include the editable project file and an explanation of the data cleaning steps. Students should remove direct personal identifiers before sharing a dataset. The course instructor approves access to restricted datasets. Power BI service publishing requires a separate authorised account and is not needed for laboratory exercises.

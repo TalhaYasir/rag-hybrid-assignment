@@ -1,0 +1,2 @@
+# Library borrowing
+Students at Northbridge College can borrow up to six books at a time. The standard loan period is fourteen days. A book can be renewed once for another fourteen days unless another student has reserved it. Reference books stay inside the library. Students must present their college card at the service desk. Lost books should be reported to the librarian before a replacement fee is assessed. The library opens from 8 am to 8 pm on weekdays and from 10 am to 4 pm on Saturdays. It is closed on Sundays.

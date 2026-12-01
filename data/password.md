@@ -1,0 +1,2 @@
+# Password recovery
+Students can reset a forgotten college password at the student portal by choosing Forgot password. A recovery link is sent to the personal email address registered during admission. The link expires after thirty minutes. If the personal email address is unavailable, students must visit the IT service desk with their college card for identity verification. Staff do not ask for an existing password. A new password must contain at least twelve characters. Multi-factor authentication is required for remote access.

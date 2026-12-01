@@ -1,0 +1,2 @@
+# IT service desk
+The IT service desk operates from 9 am to 5 pm, Monday to Friday. Students can submit a support ticket through the student portal. Include a clear description of the problem, the device type, and any error message. Urgent classroom outages are prioritised over individual setup questions. The target first response time for ordinary tickets is two working days. Tickets about personal hardware repairs are outside the college support scope. Never include passwords in support tickets.

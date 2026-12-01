@@ -1,0 +1,2 @@
+# Equipment loans
+Students can borrow a laptop for up to seven days from the equipment desk. A college card and a signed loan agreement are required. Only one laptop can be borrowed at a time. Laptops must be returned with their charger. The equipment desk opens from 10 am to 4 pm on weekdays. Reservations can be made through the student portal. A damaged or missing device must be reported immediately to the equipment desk. Personal files should be removed before returning a borrowed laptop.

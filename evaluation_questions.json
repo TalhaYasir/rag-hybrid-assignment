@@ -1,0 +1,32 @@
+[
+  {
+    "question": "How many books can a student borrow at a time?",
+    "source": "library.md",
+    "answer": "six"
+  },
+  {
+    "question": "How long is a password recovery link valid?",
+    "source": "password.md",
+    "answer": "thirty minutes"
+  },
+  {
+    "question": "How much does colour printing cost per page?",
+    "source": "printing.md",
+    "answer": "twenty credits"
+  },
+  {
+    "question": "What is the target first response time for an ordinary IT ticket?",
+    "source": "helpdesk.md",
+    "answer": "two working days"
+  },
+  {
+    "question": "Where is Power BI Desktop available?",
+    "source": "analytics.md",
+    "answer": "Laboratory B"
+  },
+  {
+    "question": "For how long can a student borrow a laptop?",
+    "source": "equipment.md",
+    "answer": "seven days"
+  }
+]

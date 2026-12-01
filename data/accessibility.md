@@ -1,0 +1,2 @@
+# Accessibility support
+Students can request assistive software through the accessibility office. Screen readers and magnification tools are available on designated library computers. Requests for exam adjustments should be made four weeks before the examination period. The accessibility office handles supporting documentation confidentially. Course instructors coordinate accessible teaching materials with the office. Temporary injuries can also qualify for support after review. Accessible entrances are marked on the campus map in the student portal.

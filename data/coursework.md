@@ -1,0 +1,2 @@
+# Coursework submission
+Coursework is submitted through the learning portal before the deadline shown on the module page. Students should keep the submission receipt. Files must be uploaded as PDF unless the module specifies another format. A resubmission before the deadline replaces the previous version. An extension request must be submitted to the course instructor at least two working days before the deadline. Technical problems should be reported immediately with a screenshot and ticket number. The instructor decides whether an extension is granted.

@@ -1,0 +1,2 @@
+# Cloud storage and backup
+Each student receives twenty gigabytes of college cloud storage. Files in the cloud drive are backed up every night. Deleted files can be recovered for thirty days through the recycle bin. Students should store coursework in the cloud drive rather than on laboratory desktops. Storage can be accessed from the student portal using multi-factor authentication. Large video projects should be discussed with the course instructor before requesting extra storage. The college does not back up personal USB drives.
